@@ -19,7 +19,7 @@ if [[ $# -gt 1 || ${1:-} == -* ]]; then
     exit 2
 fi
 
-url='https://raw.githubusercontent.com/Alfred-1313/rebeka-subscription-template/main/index.html'
+url='https://github.com/Alfred-1313/rebeka-subscription-template/releases/latest/download/index.html'
 directory=${1:-/var/lib/rebecca/templates/subscription}
 target="$directory/index.html"
 

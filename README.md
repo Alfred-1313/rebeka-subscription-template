@@ -4,13 +4,13 @@
 
 ## نصب روی سرور Rebecca
 
-روی سروری که Rebecca روی آن نصب است، اسکریپت را دانلود و اجرا کنید. نصب‌کننده به Bash، `curl` و ابزارهای معمول لینوکس نیاز دارد. قبل از جایگزینی فایل قبلی، یک نسخهٔ پشتیبان می‌سازد.
+روی سروری که Rebecca روی آن نصب است، اسکریپت را دانلود و اجرا کنید. نصب‌کننده فایل HTML آخرین ریلیز را دریافت می‌کند. نصب‌کننده به Bash، `curl` و ابزارهای معمول لینوکس نیاز دارد. قبل از جایگزینی فایل قبلی، یک نسخهٔ پشتیبان می‌سازد.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Alfred-1313/rebeka-subscription-template/main/install.sh -o rebeka-install.sh && sudo bash rebeka-install.sh
 ```
 
-مسیر پیش‌فرض `/var/lib/rebecca/templates/subscription/index.html` است. اگر Rebecca از مسیر دیگری استفاده می‌کند، دایرکتوری تمپلیت را به‌عنوان آرگومان به اسکریپت بدهید. برای نصب دستی هم می‌توانید [فایل HTML را مستقیم دانلود کنید](https://raw.githubusercontent.com/Alfred-1313/rebeka-subscription-template/main/index.html). در تنظیمات پنل مسیر پوشهٔ تمپلیت‌ها را `/var/lib/rebecca/templates/` و فایل صفحهٔ اشتراک را `subscription/index.html` قرار دهید، یا مقادیر معادل نصب خودتان را انتخاب کنید. اگر پنل هنوز نسخهٔ قبلی را نشان می‌دهد، تنظیمات را اعمال کنید و سرویس را در صورت نیاز بازآغاز کنید.
+مسیر پیش‌فرض `/var/lib/rebecca/templates/subscription/index.html` است. اگر Rebecca از مسیر دیگری استفاده می‌کند، دایرکتوری تمپلیت را به‌عنوان آرگومان به اسکریپت بدهید. برای نصب دستی هم می‌توانید [فایل HTML را مستقیم دانلود کنید](https://github.com/Alfred-1313/rebeka-subscription-template/releases/latest/download/index.html). در تنظیمات پنل مسیر پوشهٔ تمپلیت‌ها را `/var/lib/rebecca/templates/` و فایل صفحهٔ اشتراک را `subscription/index.html` قرار دهید، یا مقادیر معادل نصب خودتان را انتخاب کنید. اگر پنل هنوز نسخهٔ قبلی را نشان می‌دهد، تنظیمات را اعمال کنید و سرویس را در صورت نیاز بازآغاز کنید.
 
 ## نصب روی هاست PHP
 
