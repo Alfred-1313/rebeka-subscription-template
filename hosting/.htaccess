@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^config(?:\.example)?\.php$ - [F,L,NC]
+
+    # اگر درخواست برای فایل یا پوشه‌ی موجود نباشد،
+    # همه‌چیز را به index.php (اسکریپت پروکسی) هدایت کن
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
