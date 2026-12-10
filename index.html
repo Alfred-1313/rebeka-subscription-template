@@ -375,12 +375,13 @@ i.xs{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
 #xm-stars.s b.cm{display:none}
 @keyframes xmcm{0%{transform:translate(0,0) rotate(18deg);opacity:0}1.500%{opacity:1}8%{opacity:.9}10%,100%{transform:translate(125vw,40vw) rotate(18deg);opacity:0}}
 /* Christmas scene preview */
-[data-xm=xmas] #xm-moon {
-    top: 99px;
-    inset-inline-start: max(1.25rem, calc(50% - 20rem));
+[data-xm=xmas] .xm-sleigh-scene #xm-moon {
+    inset-block-start: 50%;
+    inset-inline-start: clamp(0.65rem, 3vw, 1.9rem);
     width: clamp(3rem, 9vw, 4.2rem);
     height: auto;
     aspect-ratio: 1;
+    transform: translateY(-50%);
     filter: drop-shadow(0 0 13px rgb(255 225 144 / 30%));
 }
 [data-xm=xmas] #xm-stars b.c1 { top: 12%; animation-duration: 9s; animation-delay: 1.5s; }
@@ -399,6 +400,23 @@ i.xs{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
 #xm-scene .cb { width: 124px; }
 #xm-scene .cb .xw { filter: drop-shadow(0 0 3px rgb(255 186 53 / 65%)); }
 #xm-scene .rd { left: auto; right: 30%; bottom: 2px; }
+#xm-scene .settled-snow {
+    fill: #f7fbff;
+    stroke: #c9e0f1;
+    stroke-width: .8;
+    stroke-linejoin: round;
+    pointer-events: none;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transform: scaleY(.72);
+    transition: opacity 3.2s ease-out, transform 4.2s ease-out;
+    transition-delay: var(--snow-settle-delay, 0ms);
+}
+#xm-scene.snow-settled .settled-snow {
+    opacity: 1;
+    transform: scaleY(1);
+}
 #xm-scene .gift-interior { opacity: 0; transition: opacity 160ms ease-out; }
 #xm-scene .gf.op .gift-interior { opacity: 1; }
 #xm-scene .gf .gift-lid {
@@ -423,6 +441,7 @@ i.xs{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
 @media (prefers-reduced-motion: reduce) {
     #xm-moon .mg, #xm-scene .gf .gift-lid { animation: none; transition: none; }
     #xm-stars b.cm { display: none; }
+    #xm-scene .settled-snow { transform: none; transition: none; }
 }
 /* Christmas Eve + Day (24-25 Dec): livelier lights, brighter moon, more comets */
 [data-xday] #xm-lights i{animation-duration:.75s}
@@ -1163,7 +1182,10 @@ function add(el){d.body.appendChild(el)}
 /* stars (dark themes only, via CSS) */
 var S=d.createElement("div");S.id="xm-stars";S.setAttribute("aria-hidden","true");if(still)S.className="s";add(S);
 (function(){var n=(M=="yalda"||X)?70:32,s="";for(var i=0;i<n;i++){var z=Math.random()*2+.8;s+='<i style="left:'+Math.random()*100+"%;top:"+Math.random()*(M=="yalda"?80:62)+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+Math.random()*4+"s;animation-duration:"+(2+Math.random()*3)+'s"></i>'}S.innerHTML=s+'<b class="cm c1"></b><b class="cm c2"></b>'})();
-var Mo=d.createElement("div");Mo.id="xm-moon";Mo.setAttribute("aria-hidden","true");Mo.innerHTML="<svg viewBox=\"0 0 60 60\"><defs><radialGradient id=\"xmg1\"><stop offset=\"0\" stop-color=\"#fff3c4\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff3c4\" stop-opacity=\"0\"/></radialGradient><mask id=\"xmm\"><rect width=\"60\" height=\"60\" fill=\"#fff\"/><circle cx=\"40\" cy=\"24\" r=\"18\" fill=\"#000\"/></mask></defs><circle class=\"mg\" cx=\"26\" cy=\"32\" r=\"30\" fill=\"url(#xmg1)\"/><circle cx=\"28\" cy=\"32\" r=\"21\" fill=\"#fff3c4\" mask=\"url(#xmm)\"/><path class=\"xl\" d=\"M50 8l1.100 3 3 1.100-3 1.100L50 16.200l-1.100-3-3-1.100 3-1.100z\" fill=\"#fff\"/><path class=\"xl\" style=\"animation-delay:.8s\" d=\"M8 12l.9 2.300 2.300.9-2.300.9L8 18.400l-.9-2.300-2.300-.9 2.300-.9z\" fill=\"#fff\"/></svg>";add(Mo);
+var Mo=d.createElement("div");Mo.id="xm-moon";Mo.setAttribute("aria-hidden","true");Mo.innerHTML="<svg viewBox=\"0 0 60 60\"><defs><radialGradient id=\"xmg1\"><stop offset=\"0\" stop-color=\"#fff3c4\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff3c4\" stop-opacity=\"0\"/></radialGradient><mask id=\"xmm\"><rect width=\"60\" height=\"60\" fill=\"#fff\"/><circle cx=\"40\" cy=\"24\" r=\"18\" fill=\"#000\"/></mask></defs><circle class=\"mg\" cx=\"26\" cy=\"32\" r=\"30\" fill=\"url(#xmg1)\"/><circle cx=\"28\" cy=\"32\" r=\"21\" fill=\"#fff3c4\" mask=\"url(#xmm)\"/><path class=\"xl\" d=\"M50 8l1.100 3 3 1.100-3 1.100L50 16.200l-1.100-3-3-1.100 3-1.100z\" fill=\"#fff\"/><path class=\"xl\" style=\"animation-delay:.8s\" d=\"M8 12l.9 2.300 2.300.9-2.300.9L8 18.400l-.9-2.300-2.300-.9 2.300-.9z\" fill=\"#fff\"/></svg>";
+const moonScene = M === "xmas" ? d.querySelector(".xm-sleigh-scene") : null;
+if (moonScene) moonScene.prepend(Mo);
+else add(Mo);
 /* garland: lights + swaying bells and baubles */
 var L=d.createElement("div");L.id="xm-lights";L.setAttribute("aria-hidden","true");if(still)L.className="s";add(L);
 var CS={xmas:["#ff3b3b","#ffd23f","#2ee66b","#4fc3ff"],ny:["#ffd86b","#fff4cf","#ffbf3c","#f2f2f2"],yalda:["#ff4d5a","#ffb347","#3fd16b","#ffd23f"]}[M],
@@ -1180,6 +1202,30 @@ if(M=="xmas"){var Hh=d.createElement("div");Hh.id="xm-hills";Hh.innerHTML="<svg 
 const scene = Hh.querySelector("#xm-scene");
 const svgNamespace = "http://www.w3.org/2000/svg";
 const gifts = [...scene.querySelectorAll(".gf")];
+
+function createSettledSnow(pathData) {
+    const path = d.createElementNS(svgNamespace, "path");
+    path.classList.add("settled-snow");
+    path.setAttribute("d", pathData);
+    path.setAttribute("aria-hidden", "true");
+    return path;
+}
+
+scene.querySelector(".cb").append(createSettledSnow(
+    "M1 45Q3 42 9 39L48 14Q55 9 62 14L102 39Q109 43 109 48Q108 52 103 50Q98 49 93 48Q89 50 82 46Q77 49 70 46Q64 49 58 47Q51 49 44 46Q37 48 30 46Q25 50 19 47Q14 50 10 49Q5 52 2 50Q-1 49 1 45Z"
+));
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < .4) return;
+        scene.classList.add("snow-settled");
+        observer.disconnect();
+    }, { threshold: .4 });
+    observer.observe(scene);
+} else {
+    scene.classList.add("snow-settled");
+}
+
 const branches = [...scene.querySelectorAll(".tp")];
 const tree = Hh.querySelector(".tr");
 const treeControl = d.createElementNS(svgNamespace, "g");
@@ -1241,7 +1287,7 @@ function activateWithKeyboard(control, activate) {
     });
 }
 
-for (const gift of gifts) {
+for (const [index, gift] of gifts.entries()) {
     const [box, shine, , bow] = gift.children;
     const x = Number(box.getAttribute("x"));
     const y = Number(box.getAttribute("y"));
@@ -1257,7 +1303,17 @@ for (const gift of gifts) {
     const lip = box.cloneNode();
     lip.setAttribute("y", y - 1);
     lip.setAttribute("height", Number(shine.getAttribute("height")) + 2);
-    lid.append(lip, shine, bow);
+    const snow = createSettledSnow([
+        `M${x + .8} ${y - 1.5}`,
+        `Q${x + 2.5} ${y - 4.2} ${x + width * .35} ${y - 3.7}`,
+        `Q${x + width * .58} ${y - 5} ${x + width - 2.5} ${y - 3}`,
+        `Q${x + width + .3} ${y - 2.7} ${x + width - .1} ${y - .1}`,
+        `Q${x + width - 1} ${y + 2.5} ${x + width - 4} ${y + 1.7}`,
+        `Q${x + width * .66} ${y + 3.4} ${x + width * .49} ${y + 1.7}`,
+        `Q${x + width * .26} ${y + 3.2} ${x + 2} ${y + 1.3}Q${x} ${y + .7} ${x + .8} ${y - 1.5}Z`,
+    ].join(" "));
+    snow.style.setProperty("--snow-settle-delay", `${180 + index * 110}ms`);
+    lid.append(lip, shine, snow, bow);
     gift.append(lid);
     gift.setAttribute("aria-pressed", "false");
     activateWithKeyboard(gift, () => {
